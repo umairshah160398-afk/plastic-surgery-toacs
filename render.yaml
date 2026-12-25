@@ -6,6 +6,8 @@ services:
     buildCommand: npm install && npm run build
     startCommand: node --no-warnings server/index.js
     envVars:
+      - key: ADMIN_EMAIL
+        sync: false
       - key: NODE_VERSION
         value: 22
       - key: NODE_ENV
