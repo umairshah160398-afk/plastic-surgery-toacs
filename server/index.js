@@ -5,7 +5,7 @@ import path from 'node:path';
 import multer from 'multer';
 import { fileURLToPath } from 'node:url';
 import { db, initSchema, safeJsonParse, nowIso, todayDate, UPLOADS_DIR } from './db.js';
-import { hashPassword, verifyPassword, createSession, setSessionCookie, clearSessionCookie, requireAuth, optionalAuth, getTokenFromReq } from './auth.js';
+import { hashPassword, verifyPassword, createSession, setSessionCookie, clearSessionCookie, requireAuth, requireAdmin, optionalAuth, getTokenFromReq } from './auth.js';
 import { seedDatabase } from './seed.js';
 import { generateStationPdf, generateExamPdf, generateProgressReportPdf, generateExcelExport, buildBackupPayload } from './exports.js';
 
@@ -393,7 +393,7 @@ app.get('/api/categories', requireAuth, (req, res) => {
   });
 });
 
-app.post('/api/categories', requireAuth, (req, res) => {
+app.post('/api/categories', requireAdmin, (req, res) => {
   const { name, code, description = '', subtopics = [], icon = 'folder' } = req.body || {};
   if (!name || !String(name).trim()) return res.status(400).json({ error: 'Category name is required.' });
   const id = `cat-custom-${crypto.randomUUID().slice(0, 8)}`;
@@ -416,7 +416,7 @@ app.post('/api/categories', requireAuth, (req, res) => {
   res.status(201).json({ category: { ...created, is_custom: true, subtopics: safeJsonParse(created.subtopics_json, []), station_count: 0 } });
 });
 
-app.delete('/api/categories/:id', requireAuth, (req, res) => {
+app.delete('/api/categories/:id', requireAdmin, (req, res) => {
   const cat = db.prepare(`SELECT * FROM categories WHERE id = ?`).get(req.params.id);
   if (!cat) return res.status(404).json({ error: 'Category not found.' });
   if (!cat.is_custom) return res.status(400).json({ error: 'Standard FCPS categories cannot be deleted.' });
@@ -499,7 +499,7 @@ app.get('/api/stations/:id', requireAuth, (req, res) => {
   res.json({ station, attempts });
 });
 
-app.post('/api/stations', requireAuth, (req, res) => {
+app.post('/api/stations', requireAdmin, (req, res) => {
   const b = req.body || {};
   if (!b.title || !b.category_id || !b.scenario) {
     return res.status(400).json({ error: 'Title, category, and clinical scenario are required.' });
@@ -545,7 +545,7 @@ app.post('/api/stations', requireAuth, (req, res) => {
   res.status(201).json({ station: hydrateStation(row, req.user.id, true) });
 });
 
-app.put('/api/stations/:id', requireAuth, (req, res) => {
+app.put('/api/stations/:id', requireAdmin, (req, res) => {
   const existing = db.prepare(`SELECT * FROM stations WHERE id = ?`).get(req.params.id);
   if (!existing) return res.status(404).json({ error: 'Station not found.' });
   const b = req.body || {};
@@ -589,7 +589,7 @@ app.put('/api/stations/:id', requireAuth, (req, res) => {
   res.json({ station: hydrateStation(row, req.user.id, true) });
 });
 
-app.delete('/api/stations/:id', requireAuth, (req, res) => {
+app.delete('/api/stations/:id', requireAdmin, (req, res) => {
   const existing = db.prepare(`SELECT * FROM stations WHERE id = ?`).get(req.params.id);
   if (!existing) return res.status(404).json({ error: 'Station not found.' });
   db.prepare(`DELETE FROM rapid_cards WHERE station_id = ?`).run(existing.id);
@@ -623,7 +623,7 @@ app.put('/api/stations/:id/state', requireAuth, (req, res) => {
 });
 
 // ==================== MEDIA UPLOAD (IMAGES & PDFs) ====================
-app.post('/api/stations/:id/media', requireAuth, upload.single('file'), (req, res) => {
+app.post('/api/stations/:id/media', requireAdmin, upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Please select an image or PDF file.' });
   const station = db.prepare(`SELECT id FROM stations WHERE id = ?`).get(req.params.id);
   if (!station) {
@@ -659,7 +659,7 @@ app.post('/api/stations/:id/media', requireAuth, upload.single('file'), (req, re
   res.status(201).json({ media: { ...media, is_illustrative: Boolean(media.is_illustrative), url: `/api/media/file/${id}` } });
 });
 
-app.get('/api/media/file/:mediaId', (req, res) => {
+app.get('/api/media/file/:mediaId', requireAuth, (req, res) => {
   const m = db.prepare(`SELECT * FROM station_media WHERE id = ?`).get(req.params.mediaId);
   if (!m) return res.status(404).json({ error: 'Media not found.' });
   if (m.file_path.startsWith('/diagrams/')) {
@@ -672,7 +672,7 @@ app.get('/api/media/file/:mediaId', (req, res) => {
   fs.createReadStream(fullPath).pipe(res);
 });
 
-app.delete('/api/media/:mediaId', requireAuth, (req, res) => {
+app.delete('/api/media/:mediaId', requireAdmin, (req, res) => {
   const m = db.prepare(`SELECT * FROM station_media WHERE id = ?`).get(req.params.mediaId);
   if (!m) return res.status(404).json({ error: 'Media not found.' });
   if (!m.file_path.startsWith('/diagrams/')) {
@@ -691,7 +691,7 @@ app.get('/api/rubrics', requireAuth, (_req, res) => {
   });
 });
 
-app.post('/api/rubrics', requireAuth, (req, res) => {
+app.post('/api/rubrics', requireAdmin, (req, res) => {
   const { name, description = '', criteria = [] } = req.body || {};
   if (!name || !Array.isArray(criteria) || criteria.length === 0) {
     return res.status(400).json({ error: 'Rubric name and at least one criterion are required.' });
@@ -703,7 +703,7 @@ app.post('/api/rubrics', requireAuth, (req, res) => {
   res.status(201).json({ rubric: { ...row, is_default: false, criteria: safeJsonParse(row.criteria_json, []) } });
 });
 
-app.put('/api/rubrics/:id', requireAuth, (req, res) => {
+app.put('/api/rubrics/:id', requireAdmin, (req, res) => {
   const existing = db.prepare(`SELECT * FROM rubrics WHERE id = ?`).get(req.params.id);
   if (!existing) return res.status(404).json({ error: 'Rubric not found.' });
   const { name, description, criteria } = req.body || {};
@@ -717,7 +717,7 @@ app.put('/api/rubrics/:id', requireAuth, (req, res) => {
   res.json({ rubric: { ...row, is_default: Boolean(row.is_default), criteria: safeJsonParse(row.criteria_json, []) } });
 });
 
-app.delete('/api/rubrics/:id', requireAuth, (req, res) => {
+app.delete('/api/rubrics/:id', requireAdmin, (req, res) => {
   const existing = db.prepare(`SELECT * FROM rubrics WHERE id = ?`).get(req.params.id);
   if (!existing) return res.status(404).json({ error: 'Rubric not found.' });
   if (existing.is_default) return res.status(400).json({ error: 'Default rubric cannot be deleted (you can edit it).' });
@@ -942,7 +942,7 @@ app.get('/api/export/backup', requireAuth, (req, res) => {
   res.send(JSON.stringify(payload, null, 2));
 });
 
-app.post('/api/import/backup', requireAuth, (req, res) => {
+app.post('/api/import/backup', requireAdmin, (req, res) => {
   const { payload, mode = 'merge' } = req.body || {};
   if (!payload || !Array.isArray(payload.stations) || !Array.isArray(payload.categories)) {
     return res.status(400).json({ error: 'Invalid backup JSON file format.' });

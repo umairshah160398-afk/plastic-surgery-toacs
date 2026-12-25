@@ -96,3 +96,15 @@ export function optionalAuth(req, _res, next) {
   req.user = getUserFromReq(req);
   next();
 }
+
+export function isAdmin(user) {
+  const admin = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  return user?.role === 'admin' || (admin !== '' && user?.email === admin);
+}
+
+export function requireAdmin(req, res, next) {
+  requireAuth(req, res, () => {
+    if (!isAdmin(req.user)) return res.status(403).json({ error: 'Only the administrator can change shared content.' });
+    next();
+  });
+}
