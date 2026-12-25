@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="Inter, -apple-system, sans-serif">
+  <rect width="800" height="480" fill="#F9FAFC"/>
+  <text x="400" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">CUTANEOUS MELANOMA: BRESLOW DEPTH &amp; EXCISION MARGINS</text>
+  <text x="400" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Illustrative Educational Diagram · Based on AJCC 8th Ed. &amp; NCCN/BAD Principles</text>
+
+  <!-- Left: Cross-section showing Breslow depth -->
+  <g transform="translate(40,86)">
+    <rect width="365" height="350" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="182" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Histological Breslow Thickness</text>
+
+    <!-- Skin layers -->
+    <rect x="28" y="88" width="308" height="36" fill="#FDE68A" fill-opacity="0.55" stroke="#D97706" stroke-width="0.8"/>
+    <rect x="28" y="124" width="308" height="106" fill="#FECDD3" fill-opacity="0.45" stroke="#BE123C" stroke-width="0.8"/>
+    <rect x="28" y="230" width="308" height="72" fill="#FEF9C3" fill-opacity="0.6" stroke="#CA8A04" stroke-width="0.8"/>
+    <text x="38" y="110" font-size="11" font-weight="600" fill="#92400E">Epidermis</text>
+    <text x="38" y="152" font-size="11" font-weight="600" fill="#9F1239">Dermis</text>
+    <text x="38" y="272" font-size="11" font-weight="600" fill="#854D0E">Subcutaneous Fat</text>
+
+    <!-- Granular layer dashed line -->
+    <line x1="120" y1="98" x2="290" y2="98" stroke="#0F172A" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="294" y="102" font-size="9.5" fill="#334155">Granular</text>
+
+    <!-- Melanoma nest -->
+    <path d="M148,98 C148,80 232,80 232,98 C236,125 224,185 190,192 C158,185 144,128 148,98 Z" fill="#334155" fill-opacity="0.86"/>
+    <!-- Ulceration dip -->
+    <path d="M174,88 Q190,99 206,88" fill="#F9FAFC" stroke="#BE123C" stroke-width="2"/>
+    <text x="190" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#BE123C">Surface Ulceration (→ "b" suffix)</text>
+
+    <!-- Breslow measurement arrow -->
+    <line x1="252" y1="98" x2="252" y2="192" stroke="#0F766E" stroke-width="2.4"/>
+    <polygon points="247,104 252,96 257,104" fill="#0F766E"/>
+    <polygon points="247,186 252,194 257,186" fill="#0F766E"/>
+    <text x="262" y="146" font-size="11" font-weight="700" fill="#0F766E">Breslow</text>
+    <text x="262" y="160" font-size="11" font-weight="700" fill="#0F766E">2.4 mm</text>
+    <text x="262" y="174" font-size="10" fill="#475569">(pT3b)</text>
+
+    <!-- Deep fascia line -->
+    <line x1="28" y1="302" x2="336" y2="302" stroke="#0F172A" stroke-width="2.5"/>
+    <text x="182" y="324" text-anchor="middle" font-size="11" fill="#475569">Excision depth: down to (not through) deep muscular fascia</text>
+  </g>
+
+  <!-- Right: Wide local excision margins -->
+  <g transform="translate(425,86)">
+    <rect width="335" height="350" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="167" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Wide Local Excision (WLE) Margins</text>
+
+    <!-- Elliptical 3:1 incision -->
+    <path d="M55,152 Q167,62 280,152 Q167,242 55,152 Z" fill="#CCFBF1" fill-opacity="0.35" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <!-- 2cm circle -->
+    <circle cx="167" cy="152" r="56" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+    <!-- 1cm circle -->
+    <circle cx="167" cy="152" r="32" fill="none" stroke="#B45309" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <!-- Tumor / biopsy scar -->
+    <ellipse cx="167" cy="152" rx="14" ry="8" fill="#1E293B"/>
+    <line x1="167" y1="152" x2="223" y2="152" stroke="#0F766E" stroke-width="2"/>
+    <text x="195" y="145" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">2 cm</text>
+
+    <!-- Summary Margin Table -->
+    <g transform="translate(22,228)" font-size="11.2">
+      <rect width="290" height="24" rx="4" fill="#0F766E" fill-opacity="0.12"/>
+      <text x="10" y="16" font-weight="700" fill="#0F172A">Breslow Depth</text>
+      <text x="168" y="16" font-weight="700" fill="#0F172A">Margin (NCCN)</text>
+      <text x="10" y="42" fill="#334155">In situ (Tis)</text><text x="168" y="42" fill="#0F766E" font-weight="600">0.5 – 1.0 cm</text>
+      <text x="10" y="61" fill="#334155">≤ 1.0 mm (T1)</text><text x="168" y="61" fill="#0F766E" font-weight="600">1.0 cm</text>
+      <text x="10" y="80" fill="#334155">1.01 – 2.0 mm (T2)</text><text x="168" y="80" fill="#0F766E" font-weight="600">1.0 – 2.0 cm</text>
+      <text x="10" y="99" fill="#334155">&gt; 2.0 mm (T3 / T4)</text><text x="168" y="99" fill="#0F766E" font-weight="600">2.0 cm</text>
+    </g>
+    <text x="167" y="340" text-anchor="middle" font-size="10.5" fill="#475569">Orient limb ellipse longitudinally (for SLNB drainage)</text>
+  </g>
+</svg>

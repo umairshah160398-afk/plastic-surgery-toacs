@@ -1,0 +1,26 @@
+{
+  "name": "Plastic Surgery TOACS – FCPS Preparation",
+  "short_name": "Plastic TOACS",
+  "description": "Postgraduate Plastic Surgery TOACS examination simulator, learning stations, image-based quizzes, and performance tracker for FCPS trainees.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0F766E",
+  "categories": ["medical", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

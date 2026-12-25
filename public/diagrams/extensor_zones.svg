@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Inter, -apple-system, sans-serif">
+  <rect width="800" height="560" fill="#F9FAFC"/>
+  <text x="400" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">EXTENSOR TENDON ZONES (VERDAN) &amp; DORSAL APPARATUS</text>
+  <text x="400" y="59" text-anchor="middle" font-size="12.5" fill="#475569">Illustrative Educational Diagram · Not a Patient Photograph</text>
+
+  <!-- Dorsal hand schematic silhouette (left half) -->
+  <g transform="translate(80,82)">
+    <!-- Zone bands -->
+    <rect x="40" y="18" width="230" height="44" rx="4" fill="#CCFBF1" opacity="0.65"/>
+    <rect x="40" y="64" width="230" height="44" rx="4" fill="#E0F2FE" opacity="0.65"/>
+    <rect x="40" y="110" width="230" height="36" rx="4" fill="#FEF3C7" opacity="0.7"/>
+    <rect x="40" y="148" width="230" height="46" rx="4" fill="#FEE2E2" opacity="0.6"/>
+    <rect x="40" y="196" width="230" height="44" rx="4" fill="#E2E8F0" opacity="0.65"/>
+    <rect x="40" y="242" width="230" height="84" rx="4" fill="#CCFBF1" opacity="0.5"/>
+    <rect x="40" y="328" width="230" height="58" rx="4" fill="#FEF3C7" opacity="0.55"/>
+    <rect x="40" y="388" width="230" height="60" rx="4" fill="#E0F2FE" opacity="0.6"/>
+
+    <!-- Hand outline -->
+    <path d="M98,446 L98,300 C98,282 72,272 56,238 C46,216 56,202 68,210 C80,218 90,240 100,250 L100,90 C100,72 122,72 122,90 L122,190 L126,190 L126,48 C126,30 150,30 150,48 L150,185 L155,185 L155,34 C155,16 180,16 180,34 L180,188 L185,188 L185,54 C185,36 209,36 209,54 L209,212 L214,212 L214,104 C214,88 236,88 236,104 L236,274 C236,315 218,332 212,354 L212,446 Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Extensor retinaculum -->
+    <rect x="96" y="334" width="118" height="44" rx="6" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="155" y="360" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">Extensor Retinaculum</text>
+
+    <!-- Dorsal tendons -->
+    <g stroke="#0F766E" stroke-width="2.4" stroke-linecap="round">
+      <line x1="111" y1="92" x2="132" y2="336"/>
+      <line x1="138" y1="50" x2="146" y2="336"/>
+      <line x1="168" y1="36" x2="162" y2="336"/>
+      <line x1="197" y1="56" x2="178" y2="336"/>
+      <line x1="225" y1="106" x2="195" y2="336"/>
+      <path d="M132,378 L128,442 M146,378 L142,442 M162,378 L160,442 M178,378 L178,442 M195,378 L194,442" stroke-width="2.2"/>
+    </g>
+    <!-- Juncturae tendinum -->
+    <path d="M142,276 L165,260 M165,264 L188,284 M188,286 L210,278" stroke="#D97706" stroke-width="2"/>
+
+    <!-- Zone Labels -->
+    <g font-size="11.5" font-weight="700" fill="#0F172A">
+      <text x="278" y="44">I  — DIP Joint (Mallet)</text>
+      <text x="278" y="90">II — Middle Phalanx</text>
+      <text x="278" y="132">III — PIP Joint (Boutonniere)</text>
+      <text x="278" y="175">IV — Proximal Phalanx</text>
+      <text x="278" y="222">V — MCP Joint (Fight bite)</text>
+      <text x="278" y="288">VI — Dorsum of Hand</text>
+      <text x="278" y="361">VII — Extensor Retinaculum</text>
+      <text x="278" y="422">VIII — Distal Forearm</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: Finger Deformity Pathoanatomy -->
+  <g transform="translate(505,100)">
+    <rect width="265" height="420" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="132" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">Classic Deformities</text>
+
+    <!-- Mallet Finger -->
+    <g transform="translate(18,52)">
+      <text x="0" y="14" font-size="12" font-weight="700" fill="#0F766E">1. Mallet Finger (Zone I)</text>
+      <path d="M18,50 L85,46 L142,46 L168,78" fill="none" stroke="#334155" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18,50 L85,46 L142,46 L168,78" fill="none" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M136,36 L148,40" stroke="#BE123C" stroke-width="3" stroke-dasharray="2 2"/>
+      <circle cx="142" cy="39" r="4" fill="#BE123C"/>
+      <text x="0" y="96" font-size="10.5" fill="#475569">Terminal tendon disruption → DIP droop</text>
+    </g>
+
+    <line x1="20" y1="165" x2="245" y2="165" stroke="#E2E8F0"/>
+
+    <!-- Boutonniere Deformity -->
+    <g transform="translate(18,182)">
+      <text x="0" y="14" font-size="12" font-weight="700" fill="#B45309">2. Boutonniere (Zone III)</text>
+      <path d="M18,58 L84,40 L138,76 L180,58" fill="none" stroke="#334155" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18,58 L84,40 L138,76 L180,58" fill="none" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="84" cy="33" r="4.5" fill="#BE123C"/>
+      <text x="0" y="98" font-size="10.5" fill="#475569">Central slip rupture → PIP flexion +</text>
+      <text x="0" y="113" font-size="10.5" fill="#475569">volar lateral bands → DIP hyperext.</text>
+    </g>
+
+    <line x1="20" y1="308" x2="245" y2="308" stroke="#E2E8F0"/>
+
+    <!-- Key Anatomy Box -->
+    <g transform="translate(18,324)">
+      <text x="0" y="14" font-size="11.5" font-weight="700" fill="#0F172A">Key Dorsal Retainers</text>
+      <text x="0" y="34" font-size="10.5" fill="#475569">• Sagittal bands: centralize EDC at MCP</text>
+      <text x="0" y="51" font-size="10.5" fill="#475569">• Triangular ligament: prevents volar shift</text>
+      <text x="0" y="68" font-size="10.5" fill="#475569">• Oblique retinacular lig. (Landsmeer)</text>
+    </g>
+  </g>
+</svg>

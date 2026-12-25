@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Inter, -apple-system, sans-serif">
+  <rect width="800" height="440" fill="#F9FAFC"/>
+  <text x="400" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">60° Z-PLASTY GEOMETRY &amp; CONTRACTURE LENGTHENING</text>
+  <text x="400" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Illustrative Educational Diagram · Not a Patient Photograph</text>
+
+  <!-- Panel 1: Design -->
+  <g transform="translate(36,92)">
+    <rect width="222" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="111" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">1. Marking (Equal Limbs)</text>
+    <!-- Scar band -->
+    <rect x="103" y="58" width="16" height="162" rx="8" fill="#FEE2E2"/>
+    <!-- Z limbs -->
+    <line x1="111" y1="88" x2="111" y2="192" stroke="#BE123C" stroke-width="3"/>
+    <line x1="111" y1="88" x2="165" y2="119" stroke="#0F766E" stroke-width="3"/>
+    <line x1="111" y1="192" x2="57" y2="161" stroke="#0F766E" stroke-width="3"/>
+    <!-- Angle arcs -->
+    <text x="128" y="122" font-size="11" font-weight="700" fill="#0F766E">60°</text>
+    <text x="76" y="166" font-size="11" font-weight="700" fill="#0F766E">60°</text>
+    <text x="89" y="140" font-size="14" font-weight="700" fill="#334155">A</text>
+    <text x="128" y="148" font-size="14" font-weight="700" fill="#334155">B</text>
+    <text x="111" y="242" text-anchor="middle" font-size="11" fill="#475569">Central limb along line of tension</text>
+    <text x="111" y="257" text-anchor="middle" font-size="11" fill="#475569">(Initial length = L)</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M268,227 L284,227" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="282,220 293,227 282,234" fill="#0F766E"/>
+
+  <!-- Panel 2: Transposition -->
+  <g transform="translate(298,92)">
+    <rect width="214" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="107" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">2. Elevate &amp; Transpose</text>
+    <polygon points="107,88 161,119 107,192" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" opacity="0.8"/>
+    <polygon points="107,88 53,161 107,192" fill="#FEF3C7" stroke="#B45309" stroke-width="2" opacity="0.8"/>
+    <path d="M128,125 C120,108 98,108 86,120" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="3 2"/>
+    <path d="M86,158 C94,176 116,176 128,164" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="124" y="144" font-size="13" font-weight="700" fill="#0F766E">B</text>
+    <text x="80" y="144" font-size="13" font-weight="700" fill="#B45309">A</text>
+    <text x="107" y="242" text-anchor="middle" font-size="11" fill="#475569">Flaps undermined &amp; transposed</text>
+    <text x="107" y="257" text-anchor="middle" font-size="11" fill="#475569">Central limb rotates 90°</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M522,227 L538,227" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="536,220 547,227 536,234" fill="#0F766E"/>
+
+  <!-- Panel 3: Result -->
+  <g transform="translate(552,92)">
+    <rect width="212" height="270" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="106" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">3. Transposed (+75%)</text>
+    <polygon points="106,58 158,140 54,140" fill="#FEF3C7" fill-opacity="0.7" stroke="#B45309" stroke-width="2"/>
+    <polygon points="106,222 158,140 54,140" fill="#CCFBF1" fill-opacity="0.7" stroke="#0F766E" stroke-width="2"/>
+    <line x1="54" y1="140" x2="158" y2="140" stroke="#0F172A" stroke-width="3"/>
+    <!-- Length bracket -->
+    <line x1="36" y1="58" x2="36" y2="222" stroke="#0F766E" stroke-width="2"/>
+    <line x1="31" y1="58" x2="41" y2="58" stroke="#0F766E" stroke-width="2"/>
+    <line x1="31" y1="222" x2="41" y2="222" stroke="#0F766E" stroke-width="2"/>
+    <text x="20" y="144" font-size="10.5" font-weight="700" fill="#0F766E" transform="rotate(-90 20 144)">1.75 L</text>
+    <text x="106" y="242" text-anchor="middle" font-size="11" fill="#475569">Transverse scar breaks tension</text>
+    <text x="106" y="257" text-anchor="middle" font-size="11" fill="#0F766E" font-weight="600">Net length gain ≈ 75%</text>
+  </g>
+
+  <!-- Reference table strip -->
+  <rect x="36" y="380" width="728" height="44" rx="8" fill="#0F766E" fill-opacity="0.08" stroke="#0F766E" stroke-opacity="0.3"/>
+  <text x="400" y="407" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A">
+    Theoretical Gain:   30° ≈ 25%     ·     45° ≈ 50%     ·     60° ≈ 75%     ·     75° ≈ 100%     ·     90° ≈ 120% (rarely used: excess lateral tension)
+  </text>
+</svg>

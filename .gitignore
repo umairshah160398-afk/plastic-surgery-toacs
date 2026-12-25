@@ -1,0 +1,6 @@
+node_modules/
+server/data/toacs.db*
+server/data/uploads/
+.env
+.DS_Store
+*.log

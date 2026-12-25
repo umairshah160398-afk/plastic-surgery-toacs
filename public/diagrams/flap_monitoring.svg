@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Inter, -apple-system, sans-serif">
+  <rect width="800" height="420" fill="#F9FAFC"/>
+  <text x="400" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">FREE FLAP MONITORING: ARTERIAL VS VENOUS COMPROMISE</text>
+  <text x="400" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Illustrative Clinical Comparison Matrix · Immediate Salvage Recognition</text>
+
+  <!-- Column 1: Healthy -->
+  <g transform="translate(38,88)">
+    <rect width="226" height="292" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+    <rect width="226" height="44" rx="12" fill="#ECFDF5"/>
+    <rect y="30" width="226" height="14" fill="#ECFDF5"/>
+    <circle cx="28" cy="22" r="9" fill="#10B981"/>
+    <text x="46" y="27" font-size="13.5" font-weight="700" fill="#065F46">Healthy Flap</text>
+    <g transform="translate(18,68)" font-size="12" fill="#334155">
+      <text x="0" y="14" font-weight="700" fill="#0F172A">Colour:</text><text x="0" y="30">Pink, matches donor skin</text>
+      <text x="0" y="58" font-weight="700" fill="#0F172A">Turgor:</text><text x="0" y="74">Soft, supple, normal wrinkle</text>
+      <text x="0" y="102" font-weight="700" fill="#0F172A">Cap. Refill:</text><text x="0" y="118">2 – 3 seconds</text>
+      <text x="0" y="146" font-weight="700" fill="#0F172A">Pinprick:</text><text x="0" y="162">Slow bright red bleeding</text>
+      <text x="0" y="190" font-weight="700" fill="#0F172A">Doppler:</text><text x="0" y="206">Crisp triphasic/biphasic signal</text>
+    </g>
+  </g>
+
+  <!-- Column 2: Arterial -->
+  <g transform="translate(287,88)">
+    <rect width="226" height="292" rx="12" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+    <rect width="226" height="44" rx="12" fill="#FFFBEB"/>
+    <rect y="30" width="226" height="14" fill="#FFFBEB"/>
+    <circle cx="28" cy="22" r="9" fill="#F59E0B"/>
+    <text x="46" y="27" font-size="13.5" font-weight="700" fill="#92400E">Arterial Insufficiency</text>
+    <g transform="translate(18,68)" font-size="12" fill="#334155">
+      <text x="0" y="14" font-weight="700" fill="#0F172A">Colour:</text><text x="0" y="30">Pale, white, mottled</text>
+      <text x="0" y="58" font-weight="700" fill="#0F172A">Turgor:</text><text x="0" y="74">Soft, deflated, cool</text>
+      <text x="0" y="102" font-weight="700" fill="#0F172A">Cap. Refill:</text><text x="0" y="118">Sluggish (&gt; 3 sec) or absent</text>
+      <text x="0" y="146" font-weight="700" fill="#0F172A">Pinprick:</text><text x="0" y="162">Minimal / no bleeding</text>
+      <text x="0" y="190" font-weight="700" fill="#0F172A">Action:</text><text x="0" y="206" fill="#B45309" font-weight="700">Emergent theatre return</text>
+    </g>
+  </g>
+
+  <!-- Column 3: Venous -->
+  <g transform="translate(536,88)">
+    <rect width="226" height="292" rx="12" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+    <rect width="226" height="44" rx="12" fill="#FFF1F2"/>
+    <rect y="30" width="226" height="14" fill="#FFF1F2"/>
+    <circle cx="28" cy="22" r="9" fill="#E11D48"/>
+    <text x="46" y="27" font-size="13.5" font-weight="700" fill="#9F1239">Venous Congestion</text>
+    <g transform="translate(18,68)" font-size="12" fill="#334155">
+      <text x="0" y="14" font-weight="700" fill="#0F172A">Colour:</text><text x="0" y="30">Dusky, violaceous, blue</text>
+      <text x="0" y="58" font-weight="700" fill="#0F172A">Turgor:</text><text x="0" y="74">Tense, swollen, shiny</text>
+      <text x="0" y="102" font-weight="700" fill="#0F172A">Cap. Refill:</text><text x="0" y="118">Brisk (&lt; 1 sec) dark refill</text>
+      <text x="0" y="146" font-weight="700" fill="#0F172A">Pinprick:</text><text x="0" y="162">Rapid dark venous bleeding</text>
+      <text x="0" y="190" font-weight="700" fill="#0F172A">Action:</text><text x="0" y="206" fill="#BE123C" font-weight="700">Release sutures / re-explore</text>
+    </g>
+  </g>
+</svg>

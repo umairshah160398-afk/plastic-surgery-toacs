@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Inter, -apple-system, sans-serif">
+  <rect width="800" height="420" fill="#F9FAFC"/>
+  <text x="400" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#0F172A">FINGERTIP AMPUTATION — ALLEN CLASSIFICATION (TYPES I–IV)</text>
+  <text x="400" y="56" text-anchor="middle" font-size="12.5" fill="#475569">Illustrative Educational Diagram · Sagittal Distal Phalanx Levels</text>
+
+  <!-- Large Fingertip Sagittal Schematic -->
+  <g transform="translate(80,96)">
+    <rect width="640" height="236" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <!-- Finger soft tissue -->
+    <path d="M50,90 L380,90 C440,90 475,112 475,142 C475,175 435,198 370,198 L50,198 Z" fill="#FDE68A" fill-opacity="0.32" stroke="#1E293B" stroke-width="2.4"/>
+    <!-- Nail plate -->
+    <path d="M295,88 C335,86 420,86 446,105 L446,112 C412,100 330,100 295,100 Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>
+    <text x="366" y="79" text-anchor="middle" font-size="11" font-weight="600" fill="#0369A1">Nail Plate &amp; Sterile Matrix</text>
+    <text x="275" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Lunula</text>
+
+    <!-- Distal Phalanx bone -->
+    <path d="M180,126 L230,126 L230,136 L380,140 C402,140 408,154 388,162 L230,164 L230,174 L180,174 Z" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+    <text x="305" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Distal Phalanx (P3)</text>
+    <!-- Middle Phalanx -->
+    <rect x="65" y="124" width="106" height="52" rx="10" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+    <text x="118" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">P2</text>
+
+    <!-- Allen level cut lines -->
+    <g stroke-width="2.5" stroke-dasharray="6 4">
+      <line x1="428" y1="60" x2="428" y2="220" stroke="#059669"/>
+      <line x1="382" y1="60" x2="382" y2="220" stroke="#0F766E"/>
+      <line x1="312" y1="60" x2="312" y2="220" stroke="#D97706"/>
+      <line x1="252" y1="60" x2="252" y2="220" stroke="#BE123C"/>
+    </g>
+
+    <!-- Labels -->
+    <text x="428" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Type I</text>
+    <text x="382" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">Type II</text>
+    <text x="312" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#D97706">Type III</text>
+    <text x="252" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#BE123C">Type IV</text>
+
+    <!-- Legend box on right -->
+    <g transform="translate(495,62)" font-size="11">
+      <text x="0" y="16" font-weight="700" fill="#059669">Type I:</text>
+      <text x="0" y="30" fill="#475569">Pulp only (no bone/nail)</text>
+      <text x="0" y="56" font-weight="700" fill="#0F766E">Type II:</text>
+      <text x="0" y="70" fill="#475569">Pulp + nail plate</text>
+      <text x="0" y="96" font-weight="700" fill="#D97706">Type III:</text>
+      <text x="0" y="110" fill="#475569">Distal phalanx + nail bed</text>
+      <text x="0" y="136" font-weight="700" fill="#BE123C">Type IV:</text>
+      <text x="0" y="150" fill="#475569">Proximal to lunula</text>
+    </g>
+  </g>
+
+  <!-- Bottom guidance strip -->
+  <rect x="80" y="352" width="640" height="46" rx="8" fill="#0F766E" fill-opacity="0.08" stroke="#0F766E" stroke-opacity="0.3"/>
+  <text x="400" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">
+    Type I: Secondary intention  ·  Type II: V-Y (Atasoy) / Kutler  ·  Type III–IV: Cross-finger / Heterodigital island / Replantation if feasible
+  </text>
+</svg>
