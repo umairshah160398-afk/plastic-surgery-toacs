@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TOACS Study Mode</title>
+<style>:root{color-scheme:light dark;--bg:#f6f7fb;--card:#fff}@media(prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1d2030}}
+body{margin:auto;max-width:700px;padding:12px;background:var(--bg);font:16px/1.55 system-ui,sans-serif}
+h1{font-size:1.3rem;background:linear-gradient(90deg,#e8453c,#f59e0b);color:#fff;padding:14px;border-radius:14px}
+button,a.b,input{font:inherit;border:0;border-radius:20px;padding:9px 14px;margin:3px;background:var(--c,#2563eb);color:#fff;text-decoration:none;display:inline-block}
+input{background:var(--card);color:inherit;width:100%;box-sizing:border-box;border:1px solid #8886}
+.card,details,.s{background:var(--card);border-left:6px solid var(--c,#2563eb);border-radius:12px;padding:10px 14px;margin:8px 0}
+button.s{display:block;width:100%;text-align:left;color:inherit}summary{font-weight:700}img{max-width:100%;border-radius:12px}small{opacity:.7}</style></head><body>
+<h1>✨ TOACS Study Mode</h1><a class="b" href="/" style="--c:#475569">Main site</a> <a class="b" href="/case1.html" style="--c:#dc2626">🔥 Case 1 with 3D</a><div id="v">Loading…</div>
+<script>
+const v=document.getElementById('v'),C=['#e8453c','#7c3aed','#0891b2','#db2777','#059669','#ca8a04','#2563eb'];let all=[];
+const el=(tag,text,parent,color)=>{const e=document.createElement(tag);if(text!=null)e.textContent=String(text).replace(/\*\*/g,'');if(color)e.style.setProperty('--c',color);if(parent)parent.append(e);return e};
+const split=t=>String(t).split(/\n+|(?<=[a-z0-9)%]{2}[.;])\s+(?=[A-Z])/).map(x=>x.replace(/^\s*[-•*#]+\s*/,'')).filter(Boolean);
+const name=k=>k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+function put(x,p,c){if(x==null||x==='')return;if(Array.isArray(x))x.forEach(i=>put(i,p,c));else if(typeof x=='object'){Object.entries(x).forEach(([k,val])=>{el('h4',name(k),p);put(val,p,c)})}else split(x).forEach(line=>{const d=el('div',line,p,c);d.className='card'})}
+async function get(u){const r=await fetch('/api/'+u);if(!r.ok)throw r.status;return r.json()}
+function list(){v.innerHTML='';const q=el('input',null,v),l=el('div',null,v);q.placeholder='Search stations';const draw=()=>{l.innerHTML='';all.filter(s=>(s.title+' '+s.category_name).toLowerCase().includes(q.value.toLowerCase())).forEach((s,i)=>{const b=el('button',s.title,l,C[i%7]);b.className='s';el('br',null,b);el('small',s.category_name,b);b.onclick=()=>open_(s.id)})};q.oninput=draw;draw()}
+async function open_(id){const s=(await get('stations/'+id)).station;v.innerHTML='';el('button','← All stations',v).onclick=list;el('h2',s.title,v);
+(s.media||[]).forEach(m=>{if(m.media_type==='image'){const i=el('img',null,v);i.src=m.url;i.alt=m.title;el('small',m.title,v)}else{const a=el('a',m.title,v);a.href=m.url}});
+const tabs=el('div',null,v),body=el('div',null,v);
+const T=[['Scenario',[['Scenario',s.scenario]]],['History & exam',[['History',s.history],['Examination',s.exam_findings],['Vitals',s.vitals],['Investigations',s.investigations_text]]],['Questions',null],['Answers',[['Model answer',s.model_answer]]],['References',[['References',s.references]]]];
+T.forEach(([label,parts],n)=>{const b=el('button',label,tabs,C[n]);b.onclick=()=>{body.innerHTML='';if(!parts)(s.tasks||[]).forEach((t,i)=>{const d=el('details',null,body,C[i%7]);el('summary','Q'+(i+1)+'. '+t.question,d);el('small',t.marks+' marks. Answer aloud, then check the Answers tab.',d)});else parts.forEach(([h,x])=>{if(x&&Object.keys(x).length){el('h3',h,body);put(x,body,C[n])}})}});tabs.firstChild.click();scrollTo(0,0)}
+get('stations').then(d=>{all=d.stations;list()}).catch(e=>v.textContent=e==401?'Please sign in on the main site first, then come back.':'Could not load stations. Try again.');
+</script></body></html>

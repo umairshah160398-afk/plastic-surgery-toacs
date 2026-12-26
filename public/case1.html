@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TOACS Case 1: Major Burn</title>
+<meta name="claude:search" content="Interactive plastic surgery TOACS practice case on a major burn with inhalation injury and escharotomy. Rotate a schematic 3D body, reveal examiner answers and study each step on colourful cards.">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7fb;--card:#fff;--tx:#17202a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141b;--card:#1d2030;--tx:#eef}}
+:root[data-theme=dark]{--bg:#12141b;--card:#1d2030;--tx:#eef}
+:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:auto;max-width:700px;padding:12px;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+h1{font-size:1.35rem;background:linear-gradient(90deg,#e8453c,#f59e0b);color:#fff;padding:14px;border-radius:14px}
+button{font:inherit;border:0;border-radius:20px;padding:9px 14px;margin:3px;background:var(--c,#2563eb);color:#fff}
+button[aria-pressed=false]{opacity:.45}
+.card,details{background:var(--card);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{font-weight:700}.why{display:block;opacity:.75;font-size:.9em}
+#three{height:400px;background:var(--card);border-radius:14px;touch-action:none;overflow:hidden}
+</style></head><body>
+<a href="/study.html">← All stations</a><h1>🔥 Case 1: Major burn, inhalation injury, escharotomy</h1>
+<div id="three"></div>
+<p>Drag to turn the model. Tap to show or hide:</p>
+<div><button id="bb" aria-pressed="true" style="--c:#ea580c">Burn area</button><button id="bl" aria-pressed="true" style="--c:#2563eb">Incision lines</button></div>
+<p class="why">Schematic model, not a patient image. Blue lines: mid-medial and mid-lateral on arms, anterior axillary and subcostal on chest.</p>
+<div id="tabs"></div><main id="m"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// each item: "heading|explanation"
+const T=[
+['Scenario','#e8453c',0,['30-year-old man, 70 kg|Gas explosion in a closed kitchen','Arrives 2 hours after injury|He has had no fluids','Hoarse voice and sooty sputum|These suggest inhalation injury','RR 28, HR 124, BP 110/70|He is unstable and needs a full primary survey','SpO2 98%, GCS 14, temp 35.6 °C|The saturation may be falsely reassuring','Face about 4% partial thickness|Watch the airway','Front of trunk 18%, both arms 18%|Deep dermal and full thickness, arms circumferential','Right hand cool, refill 4 s|Weak Doppler signal and pain on passive stretch']],
+['Questions','#7c3aed',1,['Q1. First priorities?|• ATLS with cervical spine care\n• 100% oxygen\n• Early intubation, uncut tube\n• Two large cannulae\n• Remove rings and clothes, keep warm\n• Look for blast and other injuries\n• Catheter, analgesia, tetanus','Q2. Burn size and fluids?|• TBSA 40%, erythema excluded\n• Parkland: 4 × 70 × 40 = 11,200 mL\n• Half in first 8 h from time of burn\n• 6 h remain: about 935 mL/h\n• Then 350 mL/h for 16 h\n• Lower start used by ABA and ATLS: 2 mL/kg/%, about 470 mL/h now\n• Titrate to urine 35–50 mL/h','Q3. SpO2 is 98%. Reassured?|• No\n• Pulse oximetry misses carbon monoxide\n• Send co-oximetry and lactate\n• Suspected cyanide: hydroxocobalamin 5 g IV over 15 min','Q4. Escharotomy?|• Yes, right arm: circumferential deep burn with failing perfusion\n• Chest too: ventilation is restricted\n• Do not wait for lost pulses','Q5. No improvement after release?|• Check completeness\n• Check blood pressure and fluids\n• Exclude vascular injury\n• Proceed to fasciotomy','Q6. Low urine at 14 h despite extra fluid?|• Avoid repeated boluses\n• Measure bladder pressure\n• Assess heart, sepsis, missed injury\n• Consider albumin and vasoactive support']],
+['Reasoning','#0891b2',0,['Burn shock|Capillaries leak and the heart is depressed','Why perfusion fails|Eschar cannot stretch, so pressure rises. Veins fail first, pulses late','Why intubate early|Airway swelling worsens with fluids','Why avoid excess fluid|It causes compartment syndromes and lung oedema. Above 250 mL/kg is a warning']],
+['Classify','#db2777',0,['Superficial dermal|Usually heals within 2 weeks','Deep dermal or full thickness|Usually needs excision and grafting','Jackson zones|Coagulation, stasis, hyperaemia. Resuscitation aims to save stasis','Inhalation injury|Upper airway heat, lower airway chemical, systemic poisoning','Revised Baux score|30 + 40 + 17 = 87. Higher means greater mortality risk']],
+['Tests','#059669',0,['ABG with co-oximetry|Shows carbon monoxide; high lactate suggests cyanide or poor perfusion','Haematocrit|High means haemoconcentration','Potassium, creatinine, CK, urine myoglobin|Muscle damage and kidney risk','Chest X-ray|Often normal early','Bronchoscopy|Soot, oedema, ulcers','Compartment pressure|Above 30 mmHg supports fasciotomy; clinical signs still lead']],
+['Treatment','#ca8a04',0,['ICU care|Lung-protective ventilation, warming, titrated fluid','Supportive care|Early feeding, elevation, splints, thromboprophylaxis','Dressings|Topical antimicrobials; no routine antibiotics','Early excision|Staged, once stable','Cover|Sheet graft for face and hands, mesh elsewhere; allograft or substitute if donor skin is short']],
+['Operation','#2563eb',0,['1. Prepare|Confirm indication, consent if possible, analgesia','2. Position|Supine, forearm supinated, diathermy and blood ready','3. Mark|Mid-medial and mid-lateral lines','4. Incise|Full eschar into fat, not fascia. Reassess after each side','5. Cross joints|Release them, protecting superficial nerves','6. Hand|Dorsal incisions over 2nd and 4th metacarpals','7. Digits if needed|Ulnar side of index, middle, ring; radial side of thumb and little','8. Chest|Anterior axillary lines joined below the ribs','9. Check|Feel for bands, stop bleeding, recheck Doppler and airway pressure hourly']],
+['Anatomy','#9333ea',0,['Ulnar nerve|Behind medial epicondyle; keep incision anterior','Superficial radial nerve|Radial side of distal forearm','Digital bundles|Lie volar to the mid-axial line','Leg: common peroneal nerve|At the fibular neck','Leg: saphenous vein and nerve|On the medial side']],
+['Pitfalls','#dc2626',0,['❌ Fluid clock from arrival|Start from time of burn','❌ Counting erythema|Overestimates TBSA','❌ Waiting for absent pulses|Damage is already advanced','❌ Mixing up escharotomy and fasciotomy|One cuts eschar, the other fascia','❌ Fixed fluid rate|Adjust to response']],
+['Complications','#c2410c',0,['Bleeding|Diathermy, ligation, pressure, check clotting','Incomplete release|Extend and reassess','Nerve, vessel or tendon injury|Repair and cover','Infection|Surveillance, excision, targeted antibiotics','Compartment syndrome|Fasciotomy and debridement; watch potassium','Contracture|Splints, therapy, later release']],
+['Follow-up','#4f46e5',1,['Electrical burns differ how?|Hidden deep damage. Monitor ECG. Urine 1–1.5 mL/kg/h if pigmented. Low threshold for fasciotomy','A child differs how?|Lund and Browder chart, fluids from about 10% TBSA, add glucose maintenance, urine 1 mL/kg/h','Carbon monoxide half-life?|About 4–5 h in air, about 1 h in 100% oxygen','When to excise?|Usually in the first few days once stable','Why avoid succinylcholine later?|After 24–48 h it can cause dangerous hyperkalaemia']],
+['References','#475569',0,['Neligan, Plastic Surgery, 5th ed, vol 4, ch 18|Acute management of burn and electrical injuries, including cold, chemical and exfoliative injuries','Grabb and Smith’s Plastic Surgery, 9th ed, ch 18|Thermal, chemical and electrical injuries','Verify before relying|Chapter titles were checked; clinical statements were not checked against the chapter text']]];
+const $=i=>document.getElementById(i),m=$('m');
+function show(n){const [,c,q,a]=T[n];m.innerHTML='';[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+a.forEach(s=>{const [h,x]=s.split('|'),e=document.createElement(q?'details':'div');if(!q)e.className='card';e.style.setProperty('--c',c);
+e.innerHTML=(q?'<summary></summary>':'<b></b>')+'<span class="why" style="white-space:pre-line"></span>';e.firstChild.textContent=h;e.lastChild.textContent=x;m.append(e)})}
+T.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.style.setProperty('--c',t[1]);b.onclick=()=>show(i);$('tabs').append(b)});show(0);
+try{
+const box=$('three'),R=new THREE.WebGLRenderer({antialias:true,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,50),G=new THREE.Group();
+R.setPixelRatio(devicePixelRatio);box.append(R.domElement);C.position.z=7.4;S.add(G,new THREE.HemisphereLight(0xffffff,0x445566,1.1));
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.7}),skin=mat(0xf1c29c),hot=mat(0xea580c),line=mat(0x2563eb),lines=[],burnt=[];
+const add=(g,mt,p,par=G)=>{const o=new THREE.Mesh(g,mt);o.position.set(...p);par.add(o);return o};
+const cyl=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,32),ball=r=>new THREE.SphereGeometry(r,24,16);
+const tube=(pts,par=G)=>lines.push(add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),40,.028,8),line,[0,0,0],par));
+const torso=add(cyl(.72,.56,2),hot,[0,.4,0]);torso.scale.z=.6;burnt.push(torso);
+add(cyl(.18,.2,.35),skin,[0,1.55,0]);add(ball(.42),skin,[0,2.05,0]);
+burnt.push(add(new THREE.SphereGeometry(.428,24,16,Math.PI*.25,Math.PI*.5,Math.PI*.35,Math.PI*.45),hot,[0,2.05,0]));
+for(const s of[-1,1]){const arm=new THREE.Group();arm.position.set(s*.82,1.3,0);arm.rotation.z=s*.22;G.add(arm);
+burnt.push(add(cyl(.22,.12,2),hot,[0,-1,0],arm),add(ball(.22),hot,[0,0,0],arm),add(ball(.16),hot,[0,-2.1,0],arm));
+for(const d of[-1,1])tube([[d*.23,-.05,0],[d*.175,-1,0],[d*.13,-2,0]],arm);
+add(cyl(.27,.15,2.1),skin,[s*.3,-1.65,0]);
+tube([1.2,.5,-.15].map((y,i)=>{const r=[.69,.63,.6][i];return[s*r*.82,y,r*.35]}))}
+tube([-.95,-.5,0,.5,.95].map(a=>[.6*Math.sin(a),-.15+(a?0:.08),.36*Math.cos(a)+.02]));
+const tog=(id,list,off)=>$(id).onclick=e=>{const on=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',on);list.forEach(o=>off?o.material=on?hot:skin:o.visible=on);draw()};
+const draw=()=>R.render(S,C),size=()=>{R.setSize(box.clientWidth,400);C.aspect=box.clientWidth/400;C.updateProjectionMatrix();draw()};
+tog('bb',burnt,1);tog('bl',lines);let x=null;box.onpointerdown=e=>{x=e.clientX;box.setPointerCapture(e.pointerId)};box.onpointerup=box.onpointercancel=()=>x=null;
+box.onpointermove=e=>{if(x!==null){G.rotation.y+=(e.clientX-x)*.012;x=e.clientX;draw()}};G.position.y=-.1;addEventListener('resize',size);size();
+}catch(e){$('three').textContent='The 3D model could not load. The case below still works.'}
+</script></body></html>
